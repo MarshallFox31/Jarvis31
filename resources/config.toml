@@ -1,0 +1,3 @@
+[paths]
+commands_directory = "resources/commands"
+reply_directory = "resources/audio"

@@ -2,24 +2,23 @@
 
 #include <string>
 #include <vector>
-#include <expected>
 #include <cstdint>
+#include <expected>
 
-struct command {
-	std::string name;
-	std::string type; //Type of action: lua, executable, say
-	std::string path; //Path to file (if type = lua or exec)
-
-	std::vector<std::string> reply_list; //Audio reply (file names in replics folder)
-};
+#include "search/failed.h"
+#include "cmd_types.h"
 
 
 class CommandsService {
 public:
 	void set_cmd_dir(std::string path);
-	std::expected<void, uint16_t> load_commands();
+	int16_t load_commands();
+	std::expected<uint32_t, failed> find(std::string text);
 	void execute(std::string_view cmd_txt);
+
+	void print_cmd_name(uint32_t index); //TEMPORARY
 private:
 	std::string cmd_dir;
+	std::vector<phrase> phrases_list;
 	std::vector<command> commands_list;
 };
