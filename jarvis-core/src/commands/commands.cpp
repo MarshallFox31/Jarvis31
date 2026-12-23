@@ -1,7 +1,10 @@
 #include "commands.h"
 #include "../workdir.h"
 #include "../logger.h"
+
 #include "search/linear.h"
+
+#include "execute/executable.h"
 
 #include <string>
 #include <string_view>
@@ -121,4 +124,9 @@ std::expected<uint32_t, failed> CommandsService::find(std::string text) {
 
 void CommandsService::print_cmd_name(uint32_t index) {
 	std::println(stdout, "Command name: {}", this->commands_list[index].name);
+}
+
+void CommandsService::execute(uint32_t index) {
+	auto args = this->commands_list[index].path;
+	run_type_exec(std::vector<std::string> {args}, true);
 }

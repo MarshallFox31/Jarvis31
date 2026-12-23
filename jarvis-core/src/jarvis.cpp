@@ -13,7 +13,6 @@ void executive_loop(CommandsService commands) {
 	std::print("Executive loop\n");
 	CommandQueue queue;
 
-	queue.push({"test1", "test"});
 	queue.push({"test2", "спасибо"});
 	queue.push({"test", "test"});
 
@@ -24,7 +23,7 @@ void executive_loop(CommandsService commands) {
 		
 		auto res = commands.find(command.text);
 		if (res) {
-			commands.print_cmd_name(res.value());
+			commands.execute(res.value());
 		} else {
 			std::println(stdout, "No.");
 		}

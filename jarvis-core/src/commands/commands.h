@@ -14,7 +14,7 @@ public:
 	void set_cmd_dir(std::string path);
 	int16_t load_commands();
 	std::expected<uint32_t, failed> find(std::string text);
-	void execute(std::string_view cmd_txt);
+	void execute(uint32_t index);
 
 	void print_cmd_name(uint32_t index); //TEMPORARY
 private:
